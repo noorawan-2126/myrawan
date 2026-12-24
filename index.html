@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Only You, My Rawan</title>
+<meta name="claude:search" content="A love confession as a night sky: thirty ways of saying I love you each light a star, and together the stars draw a heart. Midnight blue, starlight, a crescent moon and Arabic calligraphy.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#161b52;--deep:#04051a;--gold:#f6dfb3;--ivory:#f4f1ff;--bronze:#9b8fd9;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--deep);color:var(--ivory);font:300 20px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(ellipse at 15% 85%,#7a3f7855,transparent 50%),radial-gradient(ellipse at 90% 25%,#2d5fa855,transparent 45%),linear-gradient(125deg,transparent 30%,#8f86d526 48%,#e9b8c91c 55%,transparent 70%),radial-gradient(ellipse at 50% 38%,#2a2470,var(--night) 42%,var(--deep) 100%)}
+.moon{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:34px;width:46px;height:46px;border-radius:50%;box-shadow:-11px 8px 0 #f8ebc8;filter:drop-shadow(0 0 16px #f8ebc8aa);pointer-events:none}
+#sound{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:2;font-size:.95rem;padding:6px 14px}
+#wish{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:2;font-style:italic;color:var(--gold);text-shadow:0 0 14px #000;pointer-events:none;opacity:0;transition:opacity 1.2s}
+section{position:fixed;inset:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:24px;opacity:0;visibility:hidden;transition:opacity 1.8s,visibility 1.8s}
+section.on{opacity:1;visibility:visible}
+section>:first-child{margin-top:auto}section>:last-child{margin-bottom:auto}
+.ar{font-family:"Aref Ruqaa",serif;color:var(--gold);line-height:1.7;text-shadow:0 0 30px #e6cf9a66}
+h1{font-weight:300;font-size:clamp(3rem,11vw,6.5rem);line-height:1.02;color:var(--gold);text-shadow:0 0 40px #e6cf9a44}
+.soft{font-style:italic;font-size:1.5rem;opacity:.85}
+button{font:500 1.1rem "Cormorant Garamond",serif;color:var(--ivory);background:#0d0f3599;border:1px solid var(--bronze);border-radius:40px;padding:11px 22px;cursor:pointer;transition:.5s}
+button:hover{border-color:var(--gold);box-shadow:0 0 26px #e6cf9a55}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.big{margin-top:40px;font-size:1.35rem;padding:14px 38px}
+#words{min-height:250px;display:flex;flex-direction:column;justify-content:center;transition:opacity .7s,filter .7s,transform .7s}
+#words.fade{opacity:0;filter:blur(8px);transform:translateY(10px)}
+#phrase{font-family:"Cormorant Garamond","Aref Ruqaa",serif;font-size:clamp(2.4rem,10vw,5rem);line-height:1.35;color:var(--gold);overflow-wrap:anywhere}
+#say{font-style:italic;font-size:1.4rem}
+#lang{color:#e9b8c9;margin-bottom:10px}
+#whisper{min-height:64px;max-width:30ch;font-style:italic;color:#c9c4f2;transition:opacity 1.4s}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+#count{margin-top:12px;font-size:1rem;opacity:.65}
+#final p{max-width:32ch;font-size:1.45rem;margin-top:20px;opacity:0;animation:none}
+#final.on p,#final.on .ar,#final.on button{animation:rise 2.4s both;animation-delay:calc(var(--i)*1.7s)}
+#final .ar{font-size:clamp(2.6rem,11vw,5rem)}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+<button id="sound" onclick="sound()">Turn on chimes</button>
+<p id="wish" aria-live="polite"></p>
+
+<section class="on" id="s0">
+ <div class="ar" lang="ar" style="font-size:2.4rem">رَوان</div>
+ <p class="soft">For the one my heart adores</p>
+ <button class="big" onclick="if(!au)sound();show('s1')">Open your sky</button>
+</section>
+
+<section id="s1">
+ <h1>Only You,<br>My Rawan</h1>
+ <p class="soft" style="margin-top:22px">Thirty stars are waiting for your name.</p>
+ <p style="margin-top:14px;font-size:1.05rem;opacity:.75">Catch a falling star, or touch a lit one to hear it again.</p>
+ <button class="big" onclick="begin()">Come a little closer</button>
+</section>
+
+<section id="s2">
+ <div id="words" aria-live="polite">
+  <p id="lang"></p><p id="phrase" class="ar"></p><p id="say"></p>
+ </div>
+ <p id="whisper"></p>
+ <nav>
+  <button onclick="step(-1)">Previous</button>
+  <button id="auto" onclick="toggle()">Pause</button>
+  <button onclick="step(1)">Next</button>
+  <button onclick="surprise()">Surprise me</button>
+ </nav>
+ <p id="count"></p>
+</section>
+
+<section id="final">
+ <div class="ar" lang="ar" dir="rtl" style="--i:0">أُحِبُّكِ يا رَوان<br><span style="font-size:.6em">أنتِ نَبْضُ قلبي</span></div>
+ <p style="--i:1">My beautiful Rawan,</p>
+ <p style="--i:2">I could say it in a thousand languages, but none of them could ever hold everything I feel for you.</p>
+ <p style="--i:3">So here it is, in the simplest words, from the deepest place in my heart:</p>
+ <p style="--i:4;font-size:3rem;color:var(--gold)">I love you.</p>
+ <p style="--i:5">You are my favourite everything.</p>
+ <p style="--i:6;font-style:italic">With all my love, Noor.</p>
+ <button style="--i:7;margin-top:28px;flex:none" onclick="again()">Read the sky again</button>
+</section>
+
+<script>
+const L=`Arabic|أُحِبُّكِ|uhibbuki
+English|I love you|eye luv yoo
+French|Je t’aime|zhuh tem
+Spanish|Te amo|teh AH-moh
+Italian|Ti amo|tee AH-moh
+Portuguese|Eu te amo|EH-oo chee AH-moo
+German|Ich liebe dich|ikh LEE-buh dikh
+Dutch|Ik hou van jou|ik how vahn yow
+Swedish|Jag älskar dig|yah EL-skar day
+Polish|Kocham cię|KOH-ham cheh
+Russian|Я тебя люблю|ya teb-YA lyoob-LYOO
+Greek|Σ’ αγαπώ|sah-gha-PO
+Turkish|Seni seviyorum|seh-NEE seh-vee-YOH-room
+Persian|دوستت دارم|doo-SET daa-ram
+Urdu|میں تم سے محبت کرتا ہوں|main tum se mohabbat karta hoon
+Hindi|मैं तुमसे प्यार करता हूँ|main tumse pyaar karta hoon
+Telugu|నేను నిన్ను ప్రేమిస్తున్నాను|nenu ninnu premistunnaanu
+Tamil|நான் உன்னை காதலிக்கிறேன்|naan unnai kaadhalikkiren
+Kannada|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ|naanu ninnannu preetisuttene
+Malayalam|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു|njaan ninne snehikkunnu
+Bengali|আমি তোমাকে ভালোবাসি|ami tomake bhalobashi
+Chinese|我爱你|wǒ ài nǐ
+Japanese|愛してる|ai-shee-teh-roo
+Korean|사랑해|sa-rang-hae
+Thai|ผมรักคุณ|phom rak khun
+Vietnamese|Anh yêu em|ang ee-oo em
+Indonesian|Aku cinta kamu|AH-koo CHIN-tah KAH-moo
+Swahili|Nakupenda|nah-koo-PEN-dah
+Hebrew|אני אוהב אותך|a-NEE o-HEV o-TAKH
+Hawaiian|Aloha wau iā ʻoe|ah-LOH-hah vow ee-AH OY`.split('\n').map(s=>s.split('|'));
+const W=['Even the quiet says your name.','If my heart had a direction, it would be you.','You make ordinary evenings feel like poetry.','Stay a moment. This one is only for you.','Of all the lights up here, I keep looking for yours.','You are the softest thing I have ever been sure of.','Somewhere in me, it is always your turn to be loved.'];
+const $=id=>document.getElementById(id),c=$('sky'),x=c.getContext('2d');
+let W0,H,i=0,w=0,timer,playing=true,done=false,lit=new Set(),sparks=[];
+const dust=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,p:Math.random()*7,s:Math.random()*.00012+.00003}));
+function size(){const d=devicePixelRatio||1;W0=innerWidth;H=innerHeight;c.width=W0*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+function pos(n){const t=n/30*Math.PI*2,s=Math.min(W0*.46/16,H*.4/16);
+ return[W0/2+16*Math.sin(t)**3*s,H*.47-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s]}
+function heart(a,b,s,o){x.globalAlpha=o;x.fillStyle='#e6cf9a';x.beginPath();x.moveTo(a,b+s);x.bezierCurveTo(a-s*2,b-s*.3,a-s*.8,b-s*1.7,a,b-s*.5);x.bezierCurveTo(a+s*.8,b-s*1.7,a+s*2,b-s*.3,a,b+s);x.fill()}
+function burst(a,b,n){for(let k=0;k<n;k++){const q=Math.random()*7,v=Math.random()*2.2+.3;sparks.push({x:a,y:b,u:Math.cos(q)*v,v:Math.sin(q)*v-.6,l:1,s:Math.random()*5+2})}}
+let m=null,nextFall=2500,au=null,wt,wi=0;
+const wishes=['I wished for you. I still do.','Your wish is safe with me.','Every falling star knows your name by now.','Close your eyes. I am thinking of you.','If I had one wish, it would be your smile.'];
+function note(f){if(!au||au.state!='running')return;const o=au.createOscillator(),g=au.createGain(),t=au.currentTime;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+2.5);o.connect(g).connect(au.destination);o.start(t);o.stop(t+2.6)}
+function sound(){const on=au&&au.state=='running';if(!au)au=new AudioContext();if(on)au.suspend();else au.resume().then(()=>note(523));$('sound').textContent=on?'Turn on chimes':'Turn off chimes'}
+function wish(){$('wish').textContent=wishes[wi++%wishes.length];$('wish').style.opacity=1;clearTimeout(wt);wt=setTimeout(()=>$('wish').style.opacity=0,4000);[659,784,1047].forEach((f,k)=>setTimeout(()=>note(f),k*170))}
+addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const a=e.clientX,b=e.clientY;
+ if(m&&Math.hypot(a-m.x,b-m.y)<70){m=null;burst(a,b,40);return wish()}
+ if($('s2').classList.contains('on'))for(const n of lit){const[p,q]=pos(n);if(Math.hypot(a-p,b-q)<14)return go(n)}
+ burst(a,b,7)});
+function draw(t){
+ x.clearRect(0,0,W0,H);x.fillStyle='#f6efdf';
+ for(const p of dust){p.y=(p.y-p.s+1)%1;x.globalAlpha=.25+.3*Math.sin(t/900+p.p);x.beginPath();x.arc(p.x*W0,p.y*H,p.r,0,7);x.fill()}
+ const fin=$('final').classList.contains('on'),beat=done?.12*Math.sin(t/480):0;
+ if(t>nextFall){nextFall=t+5000+Math.random()*3000;m={x:Math.random()*W0*.5,y:Math.random()*H*.25+40,l:1}}
+ if(m){m.x+=2.4;m.y+=1.1;m.l-=.005;x.globalAlpha=Math.max(m.l,0);const g=x.createLinearGradient(m.x-110,m.y-50,m.x,m.y);g.addColorStop(0,'#fff0');g.addColorStop(1,'#fff');x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(m.x-110,m.y-50);x.lineTo(m.x,m.y);x.stroke();heart(m.x,m.y,5,Math.max(m.l,0));if(m.l<=0)m=null}
+ x.strokeStyle='#e6cf9a';x.lineWidth=1;
+ for(let n=0;n<30;n++){if(nm||!lit.has(n))continue;const[a,b]=pos(n);
+  if(lit.has((n+1)%30)){const[d,e]=pos((n+1)%30);x.globalAlpha=(fin?.14:.3)+beat/2;x.beginPath();x.moveTo(a,b);x.lineTo(d,e);x.stroke()}
+  x.shadowColor='#e6cf9a';x.shadowBlur=18;heart(a,b,n==i&&!done?7:3.5,(fin?.35:.85)+beat);x.shadowBlur=0}
+ if(nm){const k=Math.min((t-nm.t0)/3800,1),e=k*k*(3-2*k),f=fin?Math.max(1-(t-nm.t1)/2500,.1):1;x.fillStyle='#f6dfb3';
+  for(const p of nm.p){x.globalAlpha=f*(.7+.3*Math.sin(t/300+p.tx));x.beginPath();x.arc(p.x+(p.tx*W0-p.x)*e,p.y+(p.ty*H-p.y)*e,p.r,0,7);x.fill()}}
+ sparks=sparks.filter(p=>p.l>0);
+ for(const p of sparks){p.x+=p.u;p.y+=p.v;p.v+=.012;p.l-=.009;heart(p.x,p.y,p.s,Math.max(p.l,0)*.8)}
+ x.globalAlpha=1;requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==id))}
+function render(){const[n,p,s]=L[i];$('lang').textContent=n;$('phrase').textContent=p;$('phrase').dir='auto';$('say').textContent=s;
+ lit.add(i);$('count').textContent=lit.size+' of 30 stars lit';
+ if(lit.size%4==0){$('whisper').textContent=W[w++%W.length]}
+ if(lit.size==30)$('count').textContent='Your heart is complete. Press Next.';
+ burst(...pos(i),6);note([523,587,659,784,880,1047][i%6]);$('words').classList.remove('fade')}
+function go(n){$('words').classList.add('fade');clearTimeout(timer);setTimeout(()=>{i=n;render();plan()},650)}
+function plan(){clearTimeout(timer);if(playing&&!done)timer=setTimeout(()=>step(1),5200)}
+function step(d){
+ if(d>0&&lit.size==30)return finish();
+ let n=(i+d+30)%30;
+ if(d>0)while(lit.has(n))n=(n+1)%30;
+ go(n)}
+function toggle(){playing=!playing;$('auto').textContent=playing?'Pause':'Play';plan()}
+function surprise(){
+ for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*W0,Math.random()*H*.7,18),k*180);
+ const left=L.map((_,n)=>n).filter(n=>!lit.has(n));
+ $('whisper').textContent=W[w++%W.length];
+ if(left.length)go(left[Math.random()*left.length|0])}
+function begin(){show('s2');i=0;render();plan()}
+let nm=null,ft;
+function namePoints(){const o=document.createElement('canvas');o.width=600;o.height=300;const g=o.getContext('2d');g.font='700 190px "Aref Ruqaa",serif';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillText('رَوان',300,150);
+ const d=g.getImageData(0,0,600,300).data,s=Math.min(W0*.92/600,H*.6/300),out=[];
+ for(let b=0;b<300;b+=5)for(let a=0;a<600;a+=5)if(d[(b*600+a)*4+3]>128){const[px,py]=pos(out.length%30);out.push({x:px,y:py,tx:.5+(a-300)*s/W0,ty:.45+(b-150)*s/H,r:Math.random()+1})}
+ return out}
+async function finish(){if(done)return;done=true;clearTimeout(timer);show('none');$('wish').style.opacity=0;
+ try{await document.fonts.load('700 190px "Aref Ruqaa"','رَوان')}catch(e){}
+ if(!done)return;nm={t0:performance.now(),p:namePoints()};[523,659,784,1047].forEach((f,k)=>setTimeout(()=>note(f),k*500));
+ ft=setTimeout(()=>{nm.t1=performance.now();show('final');$('final').scrollTop=0;burst(W0/2,H*.4,90)},7000)}
+function again(){nm=null;clearTimeout(ft);done=false;lit.clear();playing=true;$('auto').textContent='Pause';$('whisper').textContent='';begin()}
+</script>
+</body>
+</html>
